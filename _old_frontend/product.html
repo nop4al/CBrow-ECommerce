@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detail produk ChipsBrow — brownies dan cookies premium handcrafted.">
+  <title>Detail Produk — ChipsBrow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/style.css">
+  <link rel="stylesheet" href="static/pages.css">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">Chips<span>Brow</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="store.html">Store</a>
+        <a href="index.html#features">Keunggulan</a>
+        <a href="index.html#testimonials">Testimoni</a>
+        <a href="cart.html" class="nav-cart-link">
+          <span class="nav-cart-icon">Cart</span>
+          <span id="cartBadge" class="cart-badge" style="display:none">0</span>
+        </a>
+        <a href="login.html" id="accountLink" class="nav-cta">Login</a>
+      </div>
+      <button class="nav-menu-btn" id="navMenuBtn" aria-label="Toggle menu">☰</button>
+    </div>
+  </nav>
+
+  <section class="pdp-section">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav class="pdp-breadcrumb animate-in">
+        <a href="index.html">Home</a>
+        <span class="pdp-breadcrumb-sep">›</span>
+        <a href="store.html">Store</a>
+        <span class="pdp-breadcrumb-sep">›</span>
+        <span id="breadcrumbName" class="pdp-breadcrumb-current">Produk</span>
+      </nav>
+
+      <div class="pdp-layout" id="pdpLayout">
+        <!-- LEFT: Image Gallery -->
+        <div class="pdp-gallery animate-in">
+          <div class="pdp-gallery-main" id="galleryMain">
+            <img id="mainImage" src="" alt="Produk ChipsBrow">
+            <span class="pdp-gallery-badge" id="galleryBadge"></span>
+          </div>
+        </div>
+
+        <!-- CENTER: Product Info -->
+        <div class="pdp-info animate-in" data-delay="1">
+          <h1 class="pdp-info-name" id="productName"></h1>
+          <div class="pdp-info-meta">
+            <span class="pdp-info-sold">Terjual 100+</span>
+            <span class="pdp-info-divider">•</span>
+            <span class="pdp-info-rating">★ 4.9 <small>(83 rating)</small></span>
+          </div>
+          <div class="pdp-info-price" id="productPrice"></div>
+
+          <!-- Variant Selector -->
+          <div class="pdp-variants" id="variantSection" style="display:none">
+            <p class="pdp-variants-label">Pilih varian:</p>
+            <div class="pdp-variants-options" id="variantOptions"></div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="pdp-tabs">
+            <button class="pdp-tab active" id="tabDetail" type="button">Detail Produk</button>
+            <button class="pdp-tab" id="tabInfo" type="button">Info Penting</button>
+          </div>
+
+          <!-- Tab Content: Detail -->
+          <div class="pdp-tab-content" id="tabContentDetail">
+            <div class="pdp-detail-list">
+              <div class="pdp-detail-row">
+                <span class="pdp-detail-label">Kondisi</span>
+                <span class="pdp-detail-value">Baru</span>
+              </div>
+              <div class="pdp-detail-row">
+                <span class="pdp-detail-label">Berat Satuan</span>
+                <span class="pdp-detail-value" id="detailWeight"></span>
+              </div>
+              <div class="pdp-detail-row">
+                <span class="pdp-detail-label">Min. Beli</span>
+                <span class="pdp-detail-value">1 Buah</span>
+              </div>
+              <div class="pdp-detail-row">
+                <span class="pdp-detail-label">Etalase</span>
+                <span class="pdp-detail-value"><a href="store.html" class="pdp-detail-link">Semua Etalase</a></span>
+              </div>
+            </div>
+            <div class="pdp-detail-desc" id="detailDesc"></div>
+          </div>
+
+          <!-- Tab Content: Info -->
+          <div class="pdp-tab-content" id="tabContentInfo" style="display:none">
+            <div class="pdp-info-important">
+              <p>— <strong>Pengiriman:</strong> Pesanan dikirim H+1 setelah pembayaran dikonfirmasi.</p>
+              <p> <strong>Penyimpanan:</strong> Simpan di tempat sejuk dan kering. Best consumed dalam 7 hari.</p>
+              <p> <strong>Kemasan:</strong> Dikemas dalam box eksklusif yang aman untuk pengiriman.</p>
+              <p> <strong>Pengembalian:</strong> Produk tidak dapat dikembalikan kecuali terdapat kerusakan saat diterima.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Order Sidebar -->
+        <aside class="pdp-sidebar animate-in" data-delay="2">
+          <div class="pdp-sidebar-card">
+            <h3 class="pdp-sidebar-title">Atur Jumlah dan Catatan</h3>
+
+            <div class="pdp-sidebar-product">
+              <img id="sidebarImg" src="" alt="" class="pdp-sidebar-img">
+              <span id="sidebarVariant" class="pdp-sidebar-variant"></span>
+            </div>
+
+            <div class="pdp-sidebar-qty">
+              <div class="quantity-control">
+                <button class="qty-btn" id="qtyMinus" type="button">−</button>
+                <input type="number" class="qty-input" id="qtyInput" value="1" min="1" max="99">
+                <button class="qty-btn" id="qtyPlus" type="button">+</button>
+              </div>
+              <span class="pdp-sidebar-stock" id="stockInfo">Stok: <strong>Tersedia</strong></span>
+            </div>
+
+            <div class="pdp-sidebar-subtotal">
+              <span class="pdp-sidebar-subtotal-label">Subtotal</span>
+              <span class="pdp-sidebar-subtotal-price" id="subtotalPrice"></span>
+            </div>
+
+            <button class="btn-primary pdp-btn-cart" id="btnAddCart" type="button">+ Keranjang</button>
+            <button class="pdp-btn-buy" id="btnBuyNow" type="button">Beli Langsung</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Chips<span>Brow</span></a>
+          <p class="footer-tagline">Premium Brownies & Cookies, handcrafted with love. Dibuat dari bahan pilihan terbaik untuk kamu yang istimewa.</p>
+        </div>
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h4 class="footer-col-title">Menu</h4>
+            <ul>
+              <li><a href="store.html">Store</a></li>
+              <li><a href="cart.html">Keranjang</a></li>
+              <li><a href="history.html">Riwayat Pesanan</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Info</h4>
+            <ul>
+              <li><a href="index.html#features">Tentang Kami</a></li>
+              <li><a href="index.html#testimonials">Testimoni</a></li>
+              <li><a href="login.html">Login / Register</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Kontak</h4>
+            <ul>
+              <li><a href="https://wa.me/6281234567890" target="_blank" rel="noopener">WhatsApp</a></li>
+              <li><a href="https://instagram.com/chipsbrow" target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href="mailto:hello@chipsbrow.id">Email</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 ChipsBrow. All rights reserved.</p>
+        <div class="footer-socials">
+          <a href="https://instagram.com/chipsbrow" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+          <a href="https://tiktok.com/@chipsbrow" target="_blank" rel="noopener" aria-label="TikTok">TK</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="static/js/app.js"></script>
+  <script>
+    (function() {
+      // Read product ID from URL
+      var params = new URLSearchParams(window.location.search);
+      var productId = params.get('id') || 'chipsbrow-kecil';
+      var product = getProductById(productId);
+
+      if (!product) {
+        window.location.href = 'store.html';
+        return;
+      }
+
+      // Elements
+      var mainImage = document.getElementById('mainImage');
+      var galleryBadge = document.getElementById('galleryBadge');
+      var breadcrumbName = document.getElementById('breadcrumbName');
+      var productName = document.getElementById('productName');
+      var productPrice = document.getElementById('productPrice');
+      var detailWeight = document.getElementById('detailWeight');
+      var detailDesc = document.getElementById('detailDesc');
+      var sidebarImg = document.getElementById('sidebarImg');
+      var sidebarVariant = document.getElementById('sidebarVariant');
+      var subtotalPrice = document.getElementById('subtotalPrice');
+      var qtyInput = document.getElementById('qtyInput');
+      var variantSection = document.getElementById('variantSection');
+      var variantOptions = document.getElementById('variantOptions');
+
+      var currentProduct = product;
+      var currentQty = 1;
+
+      var stockInfo = document.getElementById('stockInfo');
+      var btnAddCart = document.getElementById('btnAddCart');
+      var btnBuyNow = document.getElementById('btnBuyNow');
+
+      // Populate page
+      function renderProduct(p) {
+        currentProduct = p;
+        document.title = p.name + (p.variant ? ' — ' + p.variant : '') + ' — ChipsBrow';
+        var displayName = p.name + (p.variant ? ' — ' + p.variant : '');
+
+        mainImage.src = p.image;
+        mainImage.alt = displayName;
+        galleryBadge.textContent = p.id.indexOf('cookies') !== -1 ? 'New' : 'Best Seller';
+        breadcrumbName.textContent = displayName;
+        productName.textContent = displayName;
+        productPrice.textContent = formatRupiah(p.price);
+        detailWeight.textContent = p.weight;
+        detailDesc.innerHTML = '<p>' + p.description + '</p>'
+          + '<p style="margin-top:12px;color:var(--text-muted);font-size:0.85rem;">'
+          + 'Produk ' + p.name + ' dibuat dengan bahan-bahan premium berkualitas tinggi. '
+          + 'Setiap batch diproduksi fresh setiap hari tanpa bahan pengawet atau perasa buatan. '
+          + 'Cocok untuk dinikmati sendiri maupun sebagai hadiah spesial untuk orang tersayang.</p>';
+
+        sidebarImg.src = p.image;
+        sidebarImg.alt = displayName;
+        sidebarVariant.textContent = displayName;
+
+        updateSubtotal();
+        updateVariantButtons(p);
+        updateStockDisplay();
+      }
+
+      function updateStockDisplay() {
+        var stock = getStock(currentProduct.id);
+        if (stock <= 0) {
+          stockInfo.innerHTML = 'Stok: <strong style="color:#e05555;">Habis</strong>';
+          btnAddCart.disabled = true;
+          btnBuyNow.disabled = true;
+          btnAddCart.style.opacity = '0.4';
+          btnBuyNow.style.opacity = '0.4';
+          btnAddCart.style.cursor = 'not-allowed';
+          btnBuyNow.style.cursor = 'not-allowed';
+        } else {
+          stockInfo.innerHTML = 'Stok: <strong>' + stock + '</strong>';
+          btnAddCart.disabled = false;
+          btnBuyNow.disabled = false;
+          btnAddCart.style.opacity = '';
+          btnBuyNow.style.opacity = '';
+          btnAddCart.style.cursor = '';
+          btnBuyNow.style.cursor = '';
+        }
+      }
+
+      function updateSubtotal() {
+        subtotalPrice.textContent = formatRupiah(currentProduct.price * currentQty);
+      }
+
+      // Variant selector
+      function updateVariantButtons(activeProduct) {
+        var siblings = getProductsByName(activeProduct.name);
+        if (siblings.length <= 1) {
+          variantSection.style.display = 'none';
+          return;
+        }
+        variantSection.style.display = 'block';
+
+        var html = '';
+        for (var i = 0; i < siblings.length; i++) {
+          var s = siblings[i];
+          var label = s.variant ? s.variant + ' — ' + s.weight : s.weight;
+          var isActive = s.id === activeProduct.id ? ' active' : '';
+          html += '<button class="pdp-variant-btn' + isActive + '" data-id="' + s.id + '" type="button">'
+            + label
+            + '</button>';
+        }
+        variantOptions.innerHTML = html;
+
+        // Attach click handlers
+        var btns = variantOptions.querySelectorAll('.pdp-variant-btn');
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].addEventListener('click', function() {
+            var newId = this.getAttribute('data-id');
+            var newProduct = getProductById(newId);
+            if (newProduct) {
+              // Update URL without reload
+              var newUrl = window.location.pathname + '?id=' + newId;
+              window.history.replaceState(null, '', newUrl);
+              renderProduct(newProduct);
+            }
+          });
+        }
+      }
+
+      // Qty controls
+      document.getElementById('qtyMinus').addEventListener('click', function() {
+        if (currentQty > 1) {
+          currentQty--;
+          qtyInput.value = currentQty;
+          updateSubtotal();
+        }
+      });
+
+      document.getElementById('qtyPlus').addEventListener('click', function() {
+        var stock = getStock(currentProduct.id);
+        if (currentQty < stock && currentQty < 99) {
+          currentQty++;
+          qtyInput.value = currentQty;
+          updateSubtotal();
+        } else if (currentQty >= stock) {
+          showToast('Jumlah maksimal sesuai stok tersedia: ' + stock);
+        }
+      });
+
+      qtyInput.addEventListener('change', function() {
+        var val = parseInt(this.value, 10);
+        var stock = getStock(currentProduct.id);
+        if (isNaN(val) || val < 1) val = 1;
+        if (val > stock) {
+          val = stock;
+          showToast('Stok tersedia: ' + stock);
+        }
+        if (val > 99) val = 99;
+        currentQty = val;
+        this.value = currentQty;
+        updateSubtotal();
+      });
+
+      // Add to Cart
+      btnAddCart.addEventListener('click', function() {
+        if (btnAddCart.disabled) return;
+        if (!checkStock(currentProduct.id, currentQty)) {
+          showToast('Stok tidak mencukupi (Sisa stok: ' + getStock(currentProduct.id) + ')');
+          return;
+        }
+        addToCart(currentProduct.id, currentQty);
+        showToast('Ditambahkan ke keranjang!');
+      });
+
+      // Buy Now (add to cart & go to cart)
+      btnBuyNow.addEventListener('click', function() {
+        if (btnBuyNow.disabled) return;
+        if (!checkStock(currentProduct.id, currentQty)) {
+          showToast('Stok tidak mencukupi (Sisa stok: ' + getStock(currentProduct.id) + ')');
+          return;
+        }
+        addToCart(currentProduct.id, currentQty);
+        window.location.href = 'cart.html';
+      });
+
+      // Tabs
+      var tabDetail = document.getElementById('tabDetail');
+      var tabInfo = document.getElementById('tabInfo');
+      var contentDetail = document.getElementById('tabContentDetail');
+      var contentInfo = document.getElementById('tabContentInfo');
+
+      tabDetail.addEventListener('click', function() {
+        tabDetail.classList.add('active');
+        tabInfo.classList.remove('active');
+        contentDetail.style.display = '';
+        contentInfo.style.display = 'none';
+      });
+
+      tabInfo.addEventListener('click', function() {
+        tabInfo.classList.add('active');
+        tabDetail.classList.remove('active');
+        contentInfo.style.display = '';
+        contentDetail.style.display = 'none';
+      });
+
+      // Init
+      renderProduct(product);
+      initNavbar();
+    })();
+  </script>
+</body>
+</html>

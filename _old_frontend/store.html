@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Belanja produk ChipsBrow premium — brownies chips dan cookies handcrafted terbaik.">
+  <title>Store — ChipsBrow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/style.css">
+  <link rel="stylesheet" href="static/pages.css">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">Chips<span>Brow</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="store.html">Store</a>
+        <a href="index.html#features">Keunggulan</a>
+        <a href="index.html#testimonials">Testimoni</a>
+        <a href="cart.html" class="nav-cart-link">
+          <span class="nav-cart-icon">Cart</span>
+          <span id="cartBadge" class="cart-badge" style="display:none">0</span>
+        </a>
+        <a href="login.html" id="accountLink" class="nav-cta">Login</a>
+      </div>
+      <button class="nav-menu-btn" id="navMenuBtn" aria-label="Toggle menu">☰</button>
+    </div>
+  </nav>
+
+  <section class="store-section">
+    <div class="container">
+      <div class="section-header animate-in">
+        <h1 class="section-title">Store ChipsBrow</h1>
+        <p class="section-subtitle">Pilih produk favorit kamu dan nikmati kelezatan premium handcrafted.</p>
+      </div>
+      <div class="store-grid" id="storeGrid">
+        <!-- Cards rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Chips<span>Brow</span></a>
+          <p class="footer-tagline">Premium Brownies &amp; Cookies, handcrafted with love. Dibuat dari bahan pilihan terbaik untuk kamu yang istimewa.</p>
+        </div>
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h4 class="footer-col-title">Menu</h4>
+            <ul>
+              <li><a href="store.html">Store</a></li>
+              <li><a href="cart.html">Keranjang</a></li>
+              <li><a href="history.html">Riwayat Pesanan</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Info</h4>
+            <ul>
+              <li><a href="index.html#features">Tentang Kami</a></li>
+              <li><a href="index.html#testimonials">Testimoni</a></li>
+              <li><a href="login.html">Login / Register</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Kontak</h4>
+            <ul>
+              <li><a href="https://wa.me/6281234567890" target="_blank" rel="noopener">WhatsApp</a></li>
+              <li><a href="https://instagram.com/chipsbrow" target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href="mailto:hello@chipsbrow.id">Email</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 ChipsBrow. All rights reserved.</p>
+        <div class="footer-socials">
+          <a href="https://instagram.com/chipsbrow" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+          <a href="https://tiktok.com/@chipsbrow" target="_blank" rel="noopener" aria-label="TikTok">TK</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="static/js/app.js"></script>
+  <script>
+    (function() {
+      // Group products by name for display
+      var storeItems = [
+        {
+          name: 'ChipsBrow',
+          linkId: 'chipsbrow-kecil',
+          image: 'static/images/chipsbrow.png',
+          badge: 'Best Seller',
+          desc: 'Brownies premium dengan chocolate chip berkualitas tinggi. Tekstur fudgy sempurna dengan lapisan cokelat autentik yang meleleh di setiap gigitan.',
+          priceLabel: 'Mulai ' + formatRupiah(5000),
+          weight: '30gr — 110gr'
+        },
+        {
+          name: 'Brown Sugar Mini Cookies',
+          linkId: 'brown-sugar-cookies',
+          image: 'static/images/cookies.png',
+          badge: 'New',
+          desc: 'Mini cookies dengan brown sugar yang renyah di luar, chewy di dalam. Perfect snack untuk menemani harimu.',
+          priceLabel: formatRupiah(10000),
+          weight: '80gr'
+        }
+      ];
+
+      function renderStoreCards() {
+        var grid = document.getElementById('storeGrid');
+        if (!grid) return;
+        var html = '';
+        for (var i = 0; i < storeItems.length; i++) {
+          var item = storeItems[i];
+          var link = 'product.html?id=' + item.linkId;
+          var badgeClass = item.badge === 'New' ? 'store-card-badge badge-new' : 'store-card-badge badge-best';
+
+          // Check if all variants are out of stock
+          var isOutOfStock = false;
+          if (item.name === 'ChipsBrow') {
+            isOutOfStock = getStock('chipsbrow-kecil') <= 0 && getStock('chipsbrow-besar') <= 0;
+          } else {
+            isOutOfStock = getStock(item.linkId) <= 0;
+          }
+
+          var outOfStockOverlay = isOutOfStock
+            ? '<div style="position:absolute;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;border-radius:var(--radius-md) var(--radius-md) 0 0;z-index:2;"><span style="color:#fff;font-family:var(--font-display);font-size:1.3rem;font-weight:600;letter-spacing:1px;">HABIS</span></div>'
+            : '';
+
+          var cardOpacity = isOutOfStock ? ' style="opacity:0.65;pointer-events:auto;"' : '';
+
+          html += '<a href="' + link + '" class="store-card animate-in"' + cardOpacity + '>'
+            + '<div class="store-card-img" style="position:relative;">'
+            + '<img src="' + item.image + '" alt="' + item.name + '" loading="lazy">'
+            + '<span class="' + badgeClass + '">' + item.badge + '</span>'
+            + outOfStockOverlay
+            + '</div>'
+            + '<div class="store-card-body">'
+            + '<h3 class="store-card-name">' + item.name + '</h3>'
+            + '<span class="store-card-weight">' + item.weight + '</span>'
+            + '<p class="store-card-desc">' + item.desc + '</p>'
+            + '<div class="store-card-footer">'
+            + '<span class="store-card-price">' + item.priceLabel + '</span>'
+            + '<span class="btn-add-cart">' + (isOutOfStock ? 'Stok Habis' : 'Lihat Detail &rarr;') + '</span>'
+            + '</div>'
+            + '</div>'
+            + '</a>';
+        }
+        grid.innerHTML = html;
+      }
+
+      renderStoreCards();
+      initNavbar();
+
+      // Scroll animation observer
+      var animItems = document.querySelectorAll('.animate-in');
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function(entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              entries[i].target.classList.add('visible');
+              observer.unobserve(entries[i].target);
+            }
+          }
+        }, { threshold: 0.15 });
+        for (var i = 0; i < animItems.length; i++) {
+          observer.observe(animItems[i]);
+        }
+      } else {
+        for (var i = 0; i < animItems.length; i++) {
+          animItems[i].classList.add('visible');
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

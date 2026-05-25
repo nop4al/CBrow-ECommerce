@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Checkout pesanan ChipsBrow — lengkapi data pengiriman dan konfirmasi pesanan brownies premium kamu.">
+  <title>Checkout — ChipsBrow</title>
+  <link rel="stylesheet" href="static/style.css">
+  <link rel="stylesheet" href="static/pages.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">Chips<span>Brow</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="store.html">Store</a>
+        <a href="index.html#features">Keunggulan</a>
+        <a href="index.html#testimonials">Testimoni</a>
+        <a href="cart.html" class="nav-cart-link">
+          <span class="nav-cart-icon">Cart</span>
+          <span id="cartBadge" class="cart-badge" style="display:none">0</span>
+        </a>
+        <a href="login.html" id="accountLink" class="nav-cta">Login</a>
+      </div>
+      <button class="nav-menu-btn" id="navMenuBtn" aria-label="Toggle menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- Checkout Section -->
+  <section class="order-section order-page">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Order</p>
+        <h1 class="section-title">Checkout</h1>
+        <p class="section-subtitle">Lengkapi informasi di bawah untuk menyelesaikan pesanan kamu.</p>
+      </div>
+
+      <div class="order-layout" id="orderLayout">
+        <!-- Left: Form -->
+        <form class="order-form" id="orderForm" autocomplete="on">
+
+          <!-- Section 1: Detail Pesanan -->
+          <div class="order-form-section">
+            <h2 class="order-form-heading">Detail Pesanan</h2>
+            <div id="checkoutItems">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Section 2: Catatan -->
+          <div class="order-form-section">
+            <h2 class="order-form-heading">Catatan Pesanan</h2>
+            <div class="form-field">
+              <label for="notes">Catatan (opsional)</label>
+              <textarea id="notes" placeholder="Contoh: Tolong packing extra bubble wrap..." rows="3"></textarea>
+            </div>
+          </div>
+
+          <!-- Section 3: Informasi Pemesan -->
+          <div class="order-form-section">
+            <h2 class="order-form-heading">Informasi Pemesan</h2>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="custName">Nama Lengkap *</label>
+                <input type="text" id="custName" placeholder="Nama lengkap kamu" required>
+              </div>
+              <div class="form-field">
+                <label for="custPhone">No. Telepon *</label>
+                <input type="tel" id="custPhone" placeholder="08xxxxxxxxxx" required>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="custEmail">Email *</label>
+              <input type="email" id="custEmail" placeholder="email@contoh.com" required>
+            </div>
+            <div class="form-field">
+              <label for="custAddress">Alamat Pengiriman *</label>
+              <textarea id="custAddress" placeholder="Alamat lengkap termasuk kota dan kode pos" rows="3" required></textarea>
+            </div>
+          </div>
+
+          <!-- Section 4: Metode Pembayaran -->
+          <div class="order-form-section">
+            <h2 class="order-form-heading">Metode Pembayaran</h2>
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="payment" value="transfer" checked>
+                <div class="payment-option-box">
+                  <span class="payment-option-title">Transfer Bank</span>
+                  <span class="payment-option-desc">BCA / Mandiri / BNI</span>
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="ewallet">
+                <div class="payment-option-box">
+                  <span class="payment-option-title">E-Wallet</span>
+                  <span class="payment-option-desc">GoPay / OVO / DANA</span>
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="cod">
+                <div class="payment-option-box">
+                  <span class="payment-option-title">COD</span>
+                  <span class="payment-option-desc">Bayar di Tempat</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn-primary order-submit-btn" id="submitBtn">Konfirmasi Pesanan &rarr;</button>
+        </form>
+
+        <!-- Right: Summary -->
+        <aside class="order-summary">
+          <div class="order-summary-card">
+            <h3 class="order-summary-title">Ringkasan Pesanan</h3>
+            <div class="order-summary-rows" id="summaryRows">
+              <!-- Rendered by JS -->
+            </div>
+            <div class="order-summary-note">
+              <p>&#128666; Gratis ongkir untuk semua pesanan saat ini.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Chips<span>Brow</span></a>
+          <p class="footer-tagline">Premium Brownies & Cookies, handcrafted with love. Dibuat dari bahan pilihan terbaik untuk kamu yang istimewa.</p>
+        </div>
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h4 class="footer-col-title">Menu</h4>
+            <ul>
+              <li><a href="store.html">Store</a></li>
+              <li><a href="cart.html">Keranjang</a></li>
+              <li><a href="history.html">Riwayat Pesanan</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Info</h4>
+            <ul>
+              <li><a href="index.html#features">Tentang Kami</a></li>
+              <li><a href="index.html#testimonials">Testimoni</a></li>
+              <li><a href="login.html">Login / Register</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Kontak</h4>
+            <ul>
+              <li><a href="https://wa.me/6281234567890" target="_blank" rel="noopener">WhatsApp</a></li>
+              <li><a href="https://instagram.com/chipsbrow" target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href="mailto:hello@chipsbrow.id">Email</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 ChipsBrow. All rights reserved.</p>
+        <div class="footer-socials">
+          <a href="https://instagram.com/chipsbrow" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+          <a href="https://tiktok.com/@chipsbrow" target="_blank" rel="noopener" aria-label="TikTok">TK</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="static/js/app.js"></script>
+  <script>
+    (function() {
+      var cart = getCart();
+      var checkoutItemsEl = document.getElementById('checkoutItems');
+      var summaryRowsEl = document.getElementById('summaryRows');
+      var orderForm = document.getElementById('orderForm');
+      var submitBtn = document.getElementById('submitBtn');
+
+      // --- Render cart items ---
+      function renderCheckoutItems() {
+        if (!cart || cart.length === 0) {
+          checkoutItemsEl.innerHTML =
+            '<div style="text-align:center;padding:32px 0;">' +
+              '<p style="color:var(--text-secondary);margin-bottom:16px;">Keranjang kamu kosong.</p>' +
+              '<a href="store.html" class="btn-primary" style="display:inline-flex;">Belanja Sekarang &rarr;</a>' +
+            '</div>';
+          submitBtn.style.display = 'none';
+          return;
+        }
+
+        var html = '';
+        for (var i = 0; i < cart.length; i++) {
+          var item = cart[i];
+          var product = getProductById(item.productId);
+          if (!product) continue;
+
+          var displayName = product.name;
+          if (product.variant) {
+            displayName = displayName + ' — ' + product.variant;
+          }
+
+          html +=
+            '<div class="checkout-item">' +
+              '<img class="checkout-item-img" src="' + product.image + '" alt="' + product.name + '">' +
+              '<div class="checkout-item-info">' +
+                '<div class="checkout-item-name">' + displayName + '</div>' +
+                '<div class="checkout-item-meta">' + product.weight + ' &middot; Qty: ' + item.quantity + '</div>' +
+              '</div>' +
+              '<div class="checkout-item-price">' + formatRupiah(product.price * item.quantity) + '</div>' +
+            '</div>';
+        }
+
+        checkoutItemsEl.innerHTML = html;
+      }
+
+      // --- Render summary sidebar ---
+      function renderSummary() {
+        if (!cart || cart.length === 0) {
+          summaryRowsEl.innerHTML = '<p style="color:var(--text-muted);font-size:0.85rem;">Belum ada item.</p>';
+          return;
+        }
+
+        var html = '';
+        var subtotal = 0;
+
+        for (var i = 0; i < cart.length; i++) {
+          var item = cart[i];
+          var product = getProductById(item.productId);
+          if (!product) continue;
+
+          var lineTotal = product.price * item.quantity;
+          subtotal += lineTotal;
+
+          var label = product.name;
+          if (product.variant) {
+            label = label + ' (' + product.variant + ')';
+          }
+          label = label + ' x' + item.quantity;
+
+          html +=
+            '<div class="order-summary-row">' +
+              '<span>' + label + '</span>' +
+              '<span>' + formatRupiah(lineTotal) + '</span>' +
+            '</div>';
+        }
+
+        // Subtotal
+        html +=
+          '<div class="order-summary-row">' +
+            '<span>Subtotal</span>' +
+            '<span>' + formatRupiah(subtotal) + '</span>' +
+          '</div>';
+
+        // Ongkir
+        html +=
+          '<div class="order-summary-row">' +
+            '<span>Ongkir</span>' +
+            '<span style="color:var(--accent);">Gratis</span>' +
+          '</div>';
+
+        // Divider
+        html += '<div class="order-summary-divider"></div>';
+
+        // Total
+        html +=
+          '<div class="order-summary-row">' +
+            '<span class="order-summary-total">Total</span>' +
+            '<span class="order-summary-total">' + formatRupiah(subtotal) + '</span>' +
+          '</div>';
+
+        summaryRowsEl.innerHTML = html;
+      }
+
+      // --- Pre-fill user info if logged in ---
+      function prefillUserInfo() {
+        var user = getCurrentUser();
+        if (user) {
+          var nameField = document.getElementById('custName');
+          var emailField = document.getElementById('custEmail');
+          var phoneField = document.getElementById('custPhone');
+
+          if (user.name && nameField) nameField.value = user.name;
+          if (user.email && emailField) emailField.value = user.email;
+          if (user.phone && phoneField) phoneField.value = user.phone;
+        }
+      }
+
+      // --- Handle form submission ---
+      function handleSubmit(e) {
+        e.preventDefault();
+
+        // Validate cart
+        if (!cart || cart.length === 0) {
+          showToast('Keranjang kosong. Silakan tambah produk dulu.');
+          return;
+        }
+
+        // Gather field values
+        var name = document.getElementById('custName').value.trim();
+        var phone = document.getElementById('custPhone').value.trim();
+        var email = document.getElementById('custEmail').value.trim();
+        var address = document.getElementById('custAddress').value.trim();
+        var notes = document.getElementById('notes').value.trim();
+        var paymentEl = document.querySelector('input[name="payment"]:checked');
+        var payment = paymentEl ? paymentEl.value : 'transfer';
+
+        // Validate required fields
+        var hasError = false;
+
+        if (!name) {
+          document.getElementById('custName').parentElement.classList.add('error');
+          hasError = true;
+        } else {
+          document.getElementById('custName').parentElement.classList.remove('error');
+        }
+
+        if (!phone) {
+          document.getElementById('custPhone').parentElement.classList.add('error');
+          hasError = true;
+        } else {
+          document.getElementById('custPhone').parentElement.classList.remove('error');
+        }
+
+        if (!email) {
+          document.getElementById('custEmail').parentElement.classList.add('error');
+          hasError = true;
+        } else {
+          document.getElementById('custEmail').parentElement.classList.remove('error');
+        }
+
+        if (!address) {
+          document.getElementById('custAddress').parentElement.classList.add('error');
+          hasError = true;
+        } else {
+          document.getElementById('custAddress').parentElement.classList.remove('error');
+        }
+
+        if (hasError) {
+          showToast('Mohon lengkapi semua field yang wajib diisi.');
+          return;
+        }
+
+        // Validate stock before checkout
+        for (var i = 0; i < cart.length; i++) {
+          var cartItem = cart[i];
+          var product = getProductById(cartItem.productId);
+          if (!product) continue;
+          if (!checkStock(cartItem.productId, cartItem.quantity)) {
+            var avail = getStock(cartItem.productId);
+            var pName = product.name + (product.variant ? ' (' + product.variant + ')' : '');
+            showToast('Stok ' + pName + ' tidak mencukupi. Tersedia: ' + avail);
+            return;
+          }
+        }
+
+        // Build items array
+        var orderItems = [];
+        var total = 0;
+        for (var i = 0; i < cart.length; i++) {
+          var cartItem = cart[i];
+          var product = getProductById(cartItem.productId);
+          if (!product) continue;
+
+          var lineTotal = product.price * cartItem.quantity;
+          total += lineTotal;
+
+          orderItems.push({
+            productId: product.id,
+            name: product.name,
+            variant: product.variant,
+            weight: product.weight,
+            quantity: cartItem.quantity,
+            price: lineTotal
+          });
+        }
+
+        // Build order object
+        var order = {
+          id: generateOrderId(),
+          items: orderItems,
+          total: total,
+          payment: payment,
+          name: name,
+          phone: phone,
+          email: email,
+          address: address,
+          notes: notes,
+          date: new Date().toISOString(),
+          status: 'pending'
+        };
+
+        // Attach logged-in user email if available
+        var currentUser = getCurrentUser();
+        if (currentUser && currentUser.email) {
+          order.userEmail = currentUser.email;
+        }
+
+        // Reduce stock for each item
+        for (var i = 0; i < orderItems.length; i++) {
+          reduceStock(orderItems[i].productId, orderItems[i].quantity);
+        }
+
+        // Save order, clear cart, redirect
+        saveOrder(order);
+        clearCart();
+        window.location.href = 'order-status.html?id=' + order.id;
+      }
+
+      // --- Init ---
+      renderCheckoutItems();
+      renderSummary();
+      prefillUserInfo();
+
+      orderForm.addEventListener('submit', handleSubmit);
+    })();
+  </script>
+
+</body>
+</html>

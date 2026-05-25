@@ -1,0 +1,314 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lacak status pesanan ChipsBrow kamu secara real-time. Masukkan nomor pesanan untuk melihat progress pengiriman.">
+  <title>Status Pesanan — ChipsBrow</title>
+  <link rel="stylesheet" href="static/style.css">
+  <link rel="stylesheet" href="static/pages.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">Chips<span>Brow</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="store.html">Store</a>
+        <a href="index.html#features">Keunggulan</a>
+        <a href="index.html#testimonials">Testimoni</a>
+        <a href="cart.html" class="nav-cart-link">
+          <span class="nav-cart-icon">Cart</span>
+          <span id="cartBadge" class="cart-badge" style="display:none">0</span>
+        </a>
+        <a href="login.html" id="accountLink" class="nav-cta">Login</a>
+      </div>
+      <button class="nav-menu-btn" id="navMenuBtn" aria-label="Toggle menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- Status Section -->
+  <section class="status-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Tracking</p>
+        <h1 class="section-title">Status Pesanan</h1>
+        <p class="section-subtitle">Masukkan nomor pesanan untuk melacak status pengiriman kamu.</p>
+      </div>
+
+      <!-- Lookup Bar -->
+      <div class="status-lookup">
+        <input type="text" id="orderIdInput" placeholder="Masukkan No. Pesanan (contoh: CB-260520-1234)">
+        <button class="status-lookup-btn" id="searchBtn" type="button">Cari Pesanan</button>
+      </div>
+
+      <!-- Not Found State -->
+      <div class="status-not-found" id="notFoundState">
+        <div class="status-not-found-icon">&times;</div>
+        <p>Pesanan tidak ditemukan. Pastikan nomor pesanan sudah benar.</p>
+      </div>
+
+      <!-- Result Area -->
+      <div class="status-result" id="statusResult">
+
+        <!-- Stepper -->
+        <div class="status-stepper" id="statusStepper">
+          <div class="status-step" id="step1">
+            <div class="status-step-dot">1</div>
+            <div class="status-step-label">Menunggu Pembayaran</div>
+          </div>
+          <div class="status-step" id="step2">
+            <div class="status-step-dot">2</div>
+            <div class="status-step-label">Diproses</div>
+          </div>
+          <div class="status-step" id="step3">
+            <div class="status-step-dot">3</div>
+            <div class="status-step-label">Dikirim</div>
+          </div>
+          <div class="status-step" id="step4">
+            <div class="status-step-dot">&check;</div>
+            <div class="status-step-label">Selesai</div>
+          </div>
+        </div>
+
+        <!-- Details Card -->
+        <div class="status-details" id="statusDetails">
+          <h2 class="status-details-title">Detail Pesanan</h2>
+          <div class="status-details-grid" id="detailsGrid">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="status-items" id="statusItems">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Chips<span>Brow</span></a>
+          <p class="footer-tagline">Premium Brownies & Cookies, handcrafted with love. Dibuat dari bahan pilihan terbaik untuk kamu yang istimewa.</p>
+        </div>
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h4 class="footer-col-title">Menu</h4>
+            <ul>
+              <li><a href="store.html">Store</a></li>
+              <li><a href="cart.html">Keranjang</a></li>
+              <li><a href="history.html">Riwayat Pesanan</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Info</h4>
+            <ul>
+              <li><a href="index.html#features">Tentang Kami</a></li>
+              <li><a href="index.html#testimonials">Testimoni</a></li>
+              <li><a href="login.html">Login / Register</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Kontak</h4>
+            <ul>
+              <li><a href="https://wa.me/6281234567890" target="_blank" rel="noopener">WhatsApp</a></li>
+              <li><a href="https://instagram.com/chipsbrow" target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href="mailto:hello@chipsbrow.id">Email</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 ChipsBrow. All rights reserved.</p>
+        <div class="footer-socials">
+          <a href="https://instagram.com/chipsbrow" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+          <a href="https://tiktok.com/@chipsbrow" target="_blank" rel="noopener" aria-label="TikTok">TK</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="static/js/app.js"></script>
+  <script>
+    (function() {
+      var orderIdInput = document.getElementById('orderIdInput');
+      var searchBtn = document.getElementById('searchBtn');
+      var notFoundState = document.getElementById('notFoundState');
+      var statusResult = document.getElementById('statusResult');
+      var detailsGrid = document.getElementById('detailsGrid');
+      var statusItems = document.getElementById('statusItems');
+
+      var stepMap = {
+        'pending': 1,
+        'processing': 2,
+        'shipped': 3,
+        'completed': 4
+      };
+
+      // --- Update stepper ---
+      function updateStepper(status) {
+        var activeStep = stepMap[status] || 1;
+
+        for (var i = 1; i <= 4; i++) {
+          var stepEl = document.getElementById('step' + i);
+          stepEl.classList.remove('active', 'completed');
+
+          if (status === 'completed') {
+            stepEl.classList.add('completed');
+          } else if (i < activeStep) {
+            stepEl.classList.add('completed');
+          } else if (i === activeStep) {
+            stepEl.classList.add('active');
+          }
+        }
+      }
+
+      // --- Format date ---
+      function formatDate(isoStr) {
+        var d = new Date(isoStr);
+        var options = { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+        return d.toLocaleDateString('id-ID', options);
+      }
+
+      // --- Build status badge HTML ---
+      function buildStatusBadge(status) {
+        var label = getStatusLabel(status);
+        return '<span class="history-order-status status-' + status + '">' + label + '</span>';
+      }
+
+      // --- Render order details ---
+      function renderOrder(order) {
+        // Hide not found, show result
+        notFoundState.classList.remove('show');
+        statusResult.classList.add('show');
+
+        // Update stepper
+        updateStepper(order.status);
+
+        // Build details grid
+        var gridHtml = '';
+
+        gridHtml +=
+          '<div class="status-details-row">' +
+            '<div class="status-details-label">No. Pesanan</div>' +
+            '<div class="status-details-value highlight">' + order.id + '</div>' +
+          '</div>';
+
+        gridHtml +=
+          '<div class="status-details-row">' +
+            '<div class="status-details-label">Tanggal</div>' +
+            '<div class="status-details-value">' + formatDate(order.date) + '</div>' +
+          '</div>';
+
+        gridHtml +=
+          '<div class="status-details-row">' +
+            '<div class="status-details-label">Status</div>' +
+            '<div class="status-details-value">' + buildStatusBadge(order.status) + '</div>' +
+          '</div>';
+
+        gridHtml +=
+          '<div class="status-details-row">' +
+            '<div class="status-details-label">Nama</div>' +
+            '<div class="status-details-value">' + order.name + '</div>' +
+          '</div>';
+
+        gridHtml +=
+          '<div class="status-details-row">' +
+            '<div class="status-details-label">No. Telepon</div>' +
+            '<div class="status-details-value">' + order.phone + '</div>' +
+          '</div>';
+
+        gridHtml +=
+          '<div class="status-details-row">' +
+            '<div class="status-details-label">Email</div>' +
+            '<div class="status-details-value">' + order.email + '</div>' +
+          '</div>';
+
+        gridHtml +=
+          '<div class="status-details-row full-width">' +
+            '<div class="status-details-label">Alamat</div>' +
+            '<div class="status-details-value">' + order.address + '</div>' +
+          '</div>';
+
+        gridHtml +=
+          '<div class="status-details-row">' +
+            '<div class="status-details-label">Pembayaran</div>' +
+            '<div class="status-details-value">' + getPaymentLabel(order.payment) + '</div>' +
+          '</div>';
+
+        detailsGrid.innerHTML = gridHtml;
+
+        // Build items list
+        var itemsHtml = '<div class="status-items-title">Item Pesanan</div>';
+
+        if (order.items && order.items.length > 0) {
+          for (var i = 0; i < order.items.length; i++) {
+            var item = order.items[i];
+            var itemLabel = item.name;
+            if (item.variant) {
+              itemLabel = itemLabel + ' (' + item.variant + ')';
+            }
+            itemLabel = itemLabel + ' x' + item.quantity;
+
+            itemsHtml +=
+              '<div class="status-item">' +
+                '<span>' + itemLabel + '</span>' +
+                '<span>' + formatRupiah(item.price) + '</span>' +
+              '</div>';
+          }
+        }
+
+        itemsHtml +=
+          '<div class="status-total">' +
+            '<span>Total</span>' +
+            '<span>' + formatRupiah(order.total) + '</span>' +
+          '</div>';
+
+        statusItems.innerHTML = itemsHtml;
+      }
+
+      // --- Lookup order ---
+      function lookupOrder() {
+        var orderId = orderIdInput.value.trim();
+        if (!orderId) {
+          showToast('Masukkan nomor pesanan terlebih dahulu.');
+          return;
+        }
+
+        var order = getOrderById(orderId);
+
+        if (!order) {
+          statusResult.classList.remove('show');
+          notFoundState.classList.add('show');
+        } else {
+          renderOrder(order);
+        }
+      }
+
+      // --- Event listeners ---
+      searchBtn.addEventListener('click', lookupOrder);
+
+      orderIdInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          lookupOrder();
+        }
+      });
+
+      // --- Auto-search from URL param ---
+      var urlParams = new URLSearchParams(window.location.search);
+      var idParam = urlParams.get('id');
+      if (idParam) {
+        orderIdInput.value = idParam;
+        lookupOrder();
+      }
+    })();
+  </script>
+
+</body>
+</html>

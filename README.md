@@ -1,6 +1,6 @@
-# CBrow E-Commerce Platform
+# ChipsBrow E-Commerce Platform
 
-CBrow adalah platform e-commerce modern yang menyediakan solusi lengkap untuk menjual produk makanan/snack secara online. Platform ini dilengkapi dengan sistem pembayaran terintegrasi, manajemen inventori, dan dashboard admin yang komprehensif.
+ChipsBrow adalah platform e-commerce modern yang menyediakan solusi lengkap untuk menjual produk makanan/snack secara online. Platform ini dilengkapi dengan sistem pembayaran terintegrasi, manajemen inventori, dan dashboard admin yang komprehensif.
 
 ## 🎯 Fitur Utama
 

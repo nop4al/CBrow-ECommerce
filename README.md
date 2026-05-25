@@ -1,53 +1,193 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CBrow E-Commerce Platform
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+CBrow adalah platform e-commerce modern yang menyediakan solusi lengkap untuk menjual produk makanan/snack secara online. Platform ini dilengkapi dengan sistem pembayaran terintegrasi, manajemen inventori, dan dashboard admin yang komprehensif.
 
-## About Laravel
+## 🎯 Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Untuk Customer
+- **Katalog Produk**: Jelajahi berbagai produk dengan filter dan pencarian
+- **Shopping Cart**: Tambahkan produk ke keranjang belanja dengan mudah
+- **Checkout**: Proses pembelian yang sederhana dan aman
+- **Integrasi Pembayaran**: Pembayaran menggunakan Midtrans (support berbagai metode)
+- **Order History**: Lihat riwayat pesanan dan status pengiriman
+- **User Authentication**: Sistem login/register yang aman
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Untuk Admin
+- **Dashboard Admin**: Monitoring penjualan dan inventori secara real-time
+- **Manajemen Produk**: Tambah, edit, dan hapus produk
+- **Manajemen Order**: Kelola pesanan dari customer
+- **Manajemen User**: Kelola data customer dan admin
+- **Laporan Penjualan**: Analisis penjualan dan performa
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🛠️ Tech Stack
 
-## Learning Laravel
+- **Backend**: Laravel 11
+- **Frontend**: Blade Templates + Vite + Vanilla JS
+- **Database**: MySQL/PostgreSQL (configurable)
+- **Payment Gateway**: Midtrans
+- **Styling**: CSS + Bootstrap/Tailwind
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 📋 Prasyarat
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- PHP 8.2+
+- Composer
+- Node.js & npm
+- MySQL/PostgreSQL
+- Git
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## 🚀 Instalasi & Setup
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
+### 1. Clone Repository
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/nop4al/CBrow-ECommerce.git
+cd CBrow-ECommerce
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Install Dependencies
+```bash
+# Backend dependencies
+composer install
 
-## Contributing
+# Frontend dependencies
+npm install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Setup Environment
+```bash
+# Copy file .env
+cp .env.example .env
 
-## Code of Conduct
+# Generate app key
+php artisan key:generate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. Database Setup
+```bash
+# Run migrations
+php artisan migrate
+
+# Run seeders (optional)
+php artisan db:seed
+```
+
+### 5. Build Assets
+```bash
+# Development
+npm run dev
+
+# Production
+npm run build
+```
+
+### 6. Jalankan Server
+```bash
+php artisan serve
+```
+
+Aplikasi akan berjalan di `http://localhost:8000`
+
+## 📁 Struktur Folder
+
+```
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/      # Controller aplikasi
+│   │   └── Middleware/       # Middleware (admin auth, dll)
+│   └── Models/               # Eloquent Models
+├── database/
+│   ├── migrations/           # Database migrations
+│   └── seeders/              # Database seeders
+├── resources/
+│   ├── views/                # Blade templates
+│   ├── css/                  # CSS files
+│   └── js/                   # JavaScript files
+├── routes/
+│   ├── web.php              # Web routes
+│   └── api.php              # API routes
+├── public/                   # Public assets
+└── config/                   # Configuration files
+```
+
+## 👥 Admin Credentials
+
+Login ke admin dashboard dengan credentials default (jika sudah di-seed):
+- **Email**: admin@cbrow.com
+- **Password**: password
+
+*Disarankan untuk mengubah password setelah login pertama*
+
+## 🔑 Environment Variables
+
+Konfigurasi penting di `.env`:
+
+```env
+APP_NAME=CBrow
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=cbrow_ecommerce
+DB_USERNAME=root
+DB_PASSWORD=
+
+MIDTRANS_SERVER_KEY=your_midtrans_server_key
+MIDTRANS_CLIENT_KEY=your_midtrans_client_key
+MIDTRANS_IS_PRODUCTION=false
+```
+
+## 📦 Fitur Pembayaran
+
+Aplikasi mengintegrasikan **Midtrans** sebagai payment gateway dengan dukungan:
+- Transfer Bank
+- E-Wallet (GoPay, OVO, Dana)
+- Kartu Kredit
+- QRIS
+
+## 🧪 Testing
+
+```bash
+# Run unit tests
+php artisan test
+
+# Run dengan coverage
+php artisan test --coverage
+```
+
+## 📝 API Endpoints
+
+### Customer
+- `GET /` - Halaman utama
+- `GET /store` - Katalog produk
+- `GET /store/{id}` - Detail produk
+- `POST /cart/add` - Tambah ke keranjang
+- `GET /cart` - Lihat keranjang
+- `POST /checkout` - Proses checkout
+- `GET /order/history` - Riwayat pesanan
+
+### Admin
+- `GET /admin/dashboard` - Dashboard
+- `GET /admin/products` - Manajemen produk
+- `GET /admin/orders` - Manajemen order
+- `GET /admin/users` - Manajemen user
+
+## 🤝 Kontribusi
+
+Silakan fork repository ini dan buat pull request untuk kontribusi Anda.
+
+## 📄 Lisensi
+
+Project ini dilisensikan di bawah MIT License. Lihat file LICENSE untuk detail lebih lanjut.
+
+## 📞 Kontak & Support
+
+Jika ada pertanyaan atau masalah, silakan buat issue di repository ini.
+
+---
+
+**Built with ❤️ for Entrepreneurship Course Final Project**
 
 ## Security Vulnerabilities
 
